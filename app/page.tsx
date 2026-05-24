@@ -1,65 +1,77 @@
-import Image from "next/image";
+import ProductList from '@/components/ProductList';
+import { Package, Shield, Zap, RefreshCw } from 'lucide-react';
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen bg-slate-950 text-slate-100 py-12 px-4 sm:px-6 lg:px-8 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-950/20 via-slate-950 to-slate-950">
+      <div className="max-w-7xl mx-auto space-y-12">
+        
+        {/* Hero Header Section */}
+        <div className="text-center space-y-4 max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-black uppercase tracking-wider mb-2">
+            <Zap className="w-3.5 h-3.5" /> High-Concurrency System
+          </div>
+          <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white">
+            Inventory{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
+              Reservation
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-slate-400 text-base sm:text-lg">
+            A premium real-time catalog demonstrating transactional row-level locking. Reserve items with a 10-minute hold safety guarantee.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Technical Showcase Card */}
+        <div className="bg-slate-900/30 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-left relative overflow-hidden">
+          <div className="space-y-2">
+            <div className="w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center border border-indigo-500/20 mb-2">
+              <Shield className="w-5 h-5 text-indigo-400" />
+            </div>
+            <h4 className="text-base font-bold text-white">Concurrency Safe</h4>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Uses PostgreSQL <span className="font-mono text-indigo-300">SELECT ... FOR UPDATE</span> inside transactions to serialize checkout requests, blocking race conditions.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <div className="w-10 h-10 bg-purple-500/10 rounded-xl flex items-center justify-center border border-purple-500/20 mb-2">
+              <Package className="w-5 h-5 text-purple-400" />
+            </div>
+            <h4 className="text-base font-bold text-white">10-Minute Hold Expiry</h4>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Holds are automatically released after 10 minutes if uncompleted. Expiry is validated at checkout confirmation.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <div className="w-10 h-10 bg-emerald-500/10 rounded-xl flex items-center justify-center border border-emerald-500/20 mb-2">
+              <RefreshCw className="w-5 h-5 text-emerald-400 animate-spin-slow" />
+            </div>
+            <h4 className="text-base font-bold text-white">Dynamic Polling</h4>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              The product inventory grid polls counts in the background every 5 seconds, providing real-time stock feedback without page reloads.
+            </p>
+          </div>
         </div>
-      </main>
-    </div>
+
+        {/* Product Grid section */}
+        <div className="space-y-6">
+          <div className="flex justify-between items-end border-b border-slate-900 pb-4">
+            <div>
+              <h2 className="text-2xl font-black text-white">Available Catalog</h2>
+              <p className="text-sm text-slate-400">Select a warehouse to allocate items from.</p>
+            </div>
+          </div>
+          
+          <ProductList />
+        </div>
+
+        {/* Footer */}
+        <div className="text-center pt-12 text-xs text-slate-600 font-medium">
+          Built with Next.js App Router, Prisma ORM, and PostgreSQL Row-Level Locking.
+        </div>
+      </div>
+    </main>
   );
 }
